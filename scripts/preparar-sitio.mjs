@@ -163,6 +163,9 @@ for (const fichero of ficheros(join(RAIZ, 'src'))) {
     for (const m of linea.matchAll(rutaPublica)) {
       // `to="/dashboards"` es una ruta del enrutador, que ya lleva la base.
       if (/\bto[=:]\s*\{?$/.test(m[1]) || /path=$/.test(m[1])) continue
+      // `screenshotPath: '/screenshots/…'` es un dato de projects.js: la base
+      // se le pone donde se pinta, en PortfolioProjectPage.jsx.
+      if (/Path:\s$/.test(m[1])) continue
       if (!m[1].endsWith('publico(')) problemas.push(`${corto}:${i + 1}: ${m[3]} se pide sin publico()`)
     }
   })
