@@ -179,6 +179,13 @@ for (const pagina of paginas) {
   if (texto.includes('application/ld+json')) problemas.push(`${corto}: lleva JSON-LD`)
   if (!texto.includes(`src="${BASE}assets/`)) problemas.push(`${corto}: no carga el codigo desde ${BASE}assets/`)
 }
+// Los HTML estaticos de public/ (el simulador, los tres paneles) no pasan por
+// la plantilla: cada uno tiene que traer su propio noindex. El simulador se
+// publico sin el y era la unica pagina de /demos que un buscador podia indexar.
+for (const fichero of todos.filter((f) => f.endsWith('.html') && !paginas.includes(f))) {
+  const corto = fichero.slice(DIST.length + 1).replace(/\\/g, '/')
+  if (!/<meta name="robots" content="noindex[^"]*"/.test(readFileSync(fichero, 'utf8'))) problemas.push(`${corto}: HTML estatico sin noindex`)
+}
 if (paginas.length !== rutas.length + 1) {
   problemas.push(`hay ${paginas.length} paginas y deberian ser ${rutas.length + 1} (rutas + portada)`)
 }
