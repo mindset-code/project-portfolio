@@ -9,6 +9,7 @@ import RevenueByRoomType from '../components/hotel/RevenueByRoomType'
 import PriceForecast     from '../components/hotel/PriceForecast'
 import PricingFactors    from '../components/hotel/PricingFactors'
 import { useLang }       from '../contexts/LangContext'
+import { publico }       from '../base'
 
 const T = {
   es: {
@@ -44,7 +45,7 @@ export default function HotelDashboard() {
   useEffect(() => {
     Promise.all(
       HOTEL_FILES.map(f =>
-        fetch(`/data/hotel/${f}.json`).then(r => r.json()).then(d => [f, d])
+        fetch(publico(`/data/hotel/${f}.json`)).then(r => r.json()).then(d => [f, d])
       )
     )
       .then(results => { setData(Object.fromEntries(results)); setLoading(false) })

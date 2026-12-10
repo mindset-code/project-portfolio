@@ -22,6 +22,8 @@
  *  repositorio y compila, obtiene la version publicable, nunca la firmada.
  */
 
+import { publico } from './base'
+
 const env = import.meta.env
 
 /** Hay variante personal solo si la compilacion aporta un titular. */
@@ -44,7 +46,7 @@ export const IDENTIDAD = {
   firmaPie: env.VITE_TITULAR ? ` · ${env.VITE_TITULAR}` : '',
 
   /** Retrato de la portada. El nombre del fichero tampoco firma. */
-  retrato: env.VITE_RETRATO || '/marca.png',
+  retrato: env.VITE_RETRATO || publico('/marca.png'),
 
   /** Los enlaces del pie. En la version de marca no salen del dominio de la
    *  empresa; en la personal apuntan a los perfiles de la persona. */

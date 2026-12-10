@@ -11,6 +11,7 @@ import MarketingFunnel  from '../components/executive/MarketingFunnel'
 import PipelineFunnel   from '../components/executive/PipelineFunnel'
 import ChurnNrrTrend    from '../components/executive/ChurnNrrTrend'
 import { useLang }      from '../contexts/LangContext'
+import { publico }      from '../base'
 
 const T = {
   es: {
@@ -46,7 +47,7 @@ export default function ExecutiveDashboard() {
   useEffect(() => {
     Promise.all(
       EXEC_FILES.map(f =>
-        fetch(`/data/executive/${f}.json`).then(r => r.json()).then(d => [f, d])
+        fetch(publico(`/data/executive/${f}.json`)).then(r => r.json()).then(d => [f, d])
       )
     )
       .then(results => { setData(Object.fromEntries(results)); setLoading(false) })

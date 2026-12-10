@@ -1,4 +1,9 @@
 // Campos localizables en { es, en }. Helper pick() en los componentes consumidores.
+/** La direccion publica de esta copia del portafolio, sin barra final. Sale de
+ *  la compilacion (.env o .env.sitio): las demos propias se enlazan dentro del
+ *  mismo sitio en el que se esta, sea cual sea el dominio. */
+const SITIO = import.meta.env.VITE_SITE_URL
+
 export const projects = [
   {
     id: 'burger-house-3d',
@@ -87,7 +92,7 @@ export const projects = [
       ],
     },
     stack: ['Python 3.12', 'Pandas 2.2', 'React 19', 'Recharts', 'Firebase Hosting'],
-    demoUrl: 'https://proyectos-mindset-code.web.app/executive',
+    demoUrl: `${SITIO}/executive`,
     githubUrl: 'https://github.com/mindset-code/project-executive-dashboard-data',
     screenshotPath: '/screenshots/01_executive.png',
     icon: 'chart-bar',
@@ -133,7 +138,7 @@ export const projects = [
       ],
     },
     stack: ['Python 3.12', 'Scikit-learn', 'Pandas', 'Matplotlib', 'React 19', 'Firebase'],
-    demoUrl: 'https://proyectos-mindset-code.web.app/churn',
+    demoUrl: `${SITIO}/churn`,
     githubUrl: 'https://github.com/mindset-code/project-churn-analysis',
     screenshotPath: '/screenshots/02_churn.png',
     icon: 'flask',
@@ -179,7 +184,7 @@ export const projects = [
       ],
     },
     stack: ['Python 3.12', 'Pandas', 'NumPy', 'React 19', 'Recharts', 'Firebase'],
-    demoUrl: 'https://proyectos-mindset-code.web.app/hotel',
+    demoUrl: `${SITIO}/hotel`,
     githubUrl: 'https://github.com/mindset-code/project-hotel-pricing-engine',
     screenshotPath: '/screenshots/03_hotel.png',
     icon: 'building',
@@ -226,7 +231,7 @@ export const projects = [
       ],
     },
     stack: ['Python 3.12', 'Pandas 2.2', 'NumPy', 'React 19', 'Recharts', 'Firebase'],
-    demoUrl: 'https://proyectos-mindset-code.web.app/etl',
+    demoUrl: `${SITIO}/etl`,
     githubUrl: 'https://github.com/mindset-code/project-sales-weather-etl',
     screenshotPath: '/screenshots/04_etl.png',
     icon: 'cog',

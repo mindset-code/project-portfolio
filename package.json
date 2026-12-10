@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:personal": "vite build --mode personal --outDir dist-personal --emptyOutDir",
+    "build:sitio": "vite build --mode sitio --base=/demos/ --outDir dist-sitio --emptyOutDir && node scripts/preparar-sitio.mjs dist-sitio",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy:marca": "npm run build && firebase deploy --only hosting:marca",

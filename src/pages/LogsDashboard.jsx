@@ -8,6 +8,7 @@ import HeroSection     from '../components/HeroSection'
 import PortfolioFooter from '../components/PortfolioFooter'
 import BusinessCta     from '../components/BusinessCta'
 import { useLang }     from '../contexts/LangContext'
+import { publico }     from '../base'
 
 /*  Analisis de registros de seguridad.
  *
@@ -96,7 +97,7 @@ export default function LogsDashboard() {
   useEffect(() => {
     Promise.all(
       FICHEROS.map(f =>
-        fetch(`/data/logs/${f}.json`).then(r => {
+        fetch(publico(`/data/logs/${f}.json`)).then(r => {
           if (!r.ok) throw new Error(`${f}: ${r.status}`)
           return r.json()
         }).then(d => [f, d])

@@ -3,8 +3,20 @@ import { useLang } from '../contexts/LangContext'
 import PortfolioFooter from '../components/PortfolioFooter'
 import BusinessCta     from '../components/BusinessCta'
 import Icon from '../components/icons'
+import { publico } from '../base'
 
-const SITE = 'https://proyectos-mindset-code.web.app'
+/** La direccion publica de esta copia, sin barra final. Sale de la
+ *  compilacion (.env o .env.sitio) para no escribir un dominio a mano aqui. */
+const SITE = import.meta.env.VITE_SITE_URL
+
+/** Si los paneles se pueden enmarcar desde fuera.
+ *
+ *  La copia que vive dentro de mindset-code.com hereda sus cabeceras, y ese
+ *  sitio prohibe que otros dominios lo enmarquen (X-Frame-Options SAMEORIGIN y
+ *  frame-ancestors 'self'). Alli la URL de un panel NO se puede pegar en Power
+ *  BI ni en Tableau, asi que la pagina deja de ofrecerlo: se ven los tres
+ *  paneles y se abren a pantalla completa, sin instrucciones que no funcionan. */
+const EMBEBIBLE = import.meta.env.VITE_EMBEBIBLE !== 'no'
 
 const DASHBOARDS = [
   {
@@ -50,6 +62,8 @@ const T = {
     heroBadge: 'Dashboards listos para integrar',
     heroTitle: 'Dashboards Power BI & Tableau',
     heroTag:   'Tres dashboards HTML profesionales listos para embeber en Power BI (vía HTML Viewer custom visual) y en Tableau (vía Web Page object). Datos propios del portafolio, sin Kaggle externo.',
+    heroBadgeVer: 'Dashboards HTML',
+    heroTagVer:   'Tres dashboards HTML profesionales, con el formato que se integra en Power BI (HTML Viewer) y en Tableau (objeto Web Page). Cada uno se abre a pantalla completa.',
     previewBtn: 'Abrir en ventana completa',
     copyBtn:   'Copiar URL',
     copied:    '¡Copiado!',
@@ -70,12 +84,14 @@ const T = {
       'Publica a Tableau Public o guarda como .twbx.',
     ],
     noteLbl:   'Nota',
-    noteTxt:   'Los dashboards son self-contained (Chart.js desde CDN, datos inline). Funcionan sin CORS y sin backend. Datos sintéticos salvo Analytics, que usa Superstore (Kaggle) ya integrado en el ETL del portafolio.',
+    noteTxt:   'Los dashboards son self-contained (Chart.js servido desde el mismo dominio, datos incluidos). Funcionan sin CORS y sin backend. Datos sintéticos salvo Analytics, que usa Superstore (Kaggle) ya integrado en el ETL del portafolio.',
   },
   en: {
     heroBadge: 'Ready to embed',
     heroTitle: 'Power BI & Tableau Dashboards',
     heroTag:   'Three professional HTML dashboards ready to embed in Power BI (via HTML Viewer custom visual) and Tableau (via Web Page object). Portfolio-native data, no external Kaggle required.',
+    heroBadgeVer: 'HTML dashboards',
+    heroTagVer:   'Three professional HTML dashboards, in the format that plugs into Power BI (HTML Viewer) and Tableau (Web Page object). Each one opens full-screen.',
     previewBtn: 'Open full-screen',
     copyBtn:   'Copy URL',
     copied:    'Copied!',
@@ -96,7 +112,7 @@ const T = {
       'Publish to Tableau Public or save as .twbx.',
     ],
     noteLbl:   'Note',
-    noteTxt:   'Dashboards are self-contained (Chart.js via CDN, inline data). They work without CORS or backend. Synthetic data except Analytics, which uses Superstore (Kaggle) already integrated in the portfolio ETL.',
+    noteTxt:   'Dashboards are self-contained (Chart.js served from the same domain, data included). They work without CORS or backend. Synthetic data except Analytics, which uses Superstore (Kaggle) already integrated in the portfolio ETL.',
   },
 }
 
@@ -123,9 +139,9 @@ export default function DashboardsPage() {
   return (
     <div className="dashboards-page">
       <section className="dash-hero">
-        <span className="dash-hero-badge">{t.heroBadge}</span>
+        <span className="dash-hero-badge">{EMBEBIBLE ? t.heroBadge : t.heroBadgeVer}</span>
         <h1 className="dash-hero-title">{t.heroTitle}</h1>
-        <p className="dash-hero-tag">{t.heroTag}</p>
+        <p className="dash-hero-tag">{EMBEBIBLE ? t.heroTag : t.heroTagVer}</p>
       </section>
 
       {DASHBOARDS.map((d) => {
@@ -141,10 +157,10 @@ export default function DashboardsPage() {
                 <p className="dash-section-sub">{d.subtitle[lang]}</p>
               </div>
               <div className="dash-section-actions">
-                <a href={`/dashboards/${d.id}.html`} target="_blank" rel="noreferrer" className="dash-open-btn">
+                <a href={publico(`/dashboards/${d.id}.html`)} target="_blank" rel="noreferrer" className="dash-open-btn">
                   {t.previewBtn} ↗
                 </a>
-                <CopyBtn url={url} label={t.copyBtn} copiedLabel={t.copied} />
+                {EMBEBIBLE && <CopyBtn url={url} label={t.copyBtn} copiedLabel={t.copied} />}
               </div>
             </div>
 
@@ -152,7 +168,7 @@ export default function DashboardsPage() {
 
             <div className="dash-preview">
               <iframe
-                src={`/dashboards/${d.id}.html`}
+                src={publico(`/dashboards/${d.id}.html`)}
                 title={d.title[lang]}
                 loading="lazy"
                 className="dash-iframe"
@@ -166,32 +182,36 @@ export default function DashboardsPage() {
               ))}
             </div>
 
-            <div className="dash-url-box">
-              <code>{url}</code>
-              <CopyBtn url={url} label={t.copyBtn} copiedLabel={t.copied} />
-            </div>
+            {EMBEBIBLE && (
+              <div className="dash-url-box">
+                <code>{url}</code>
+                <CopyBtn url={url} label={t.copyBtn} copiedLabel={t.copied} />
+              </div>
+            )}
           </section>
         )
       })}
 
-      <section className="dash-how">
-        <h2 className="dash-how-title">{t.howTitle}</h2>
-        <div className="dash-how-grid">
-          <div className="dash-how-col">
-            <h3>{t.pbiTitle}</h3>
-            <ol>
-              {t.pbiSteps.map((s, i) => <li key={i}>{s}</li>)}
-            </ol>
+      {EMBEBIBLE && (
+        <section className="dash-how">
+          <h2 className="dash-how-title">{t.howTitle}</h2>
+          <div className="dash-how-grid">
+            <div className="dash-how-col">
+              <h3>{t.pbiTitle}</h3>
+              <ol>
+                {t.pbiSteps.map((s, i) => <li key={i}>{s}</li>)}
+              </ol>
+            </div>
+            <div className="dash-how-col">
+              <h3>{t.tabTitle}</h3>
+              <ol>
+                {t.tabSteps.map((s, i) => <li key={i}>{s}</li>)}
+              </ol>
+            </div>
           </div>
-          <div className="dash-how-col">
-            <h3>{t.tabTitle}</h3>
-            <ol>
-              {t.tabSteps.map((s, i) => <li key={i}>{s}</li>)}
-            </ol>
-          </div>
-        </div>
-        <p className="dash-how-note"><strong>{t.noteLbl}:</strong> {t.noteTxt}</p>
-      </section>
+          <p className="dash-how-note"><strong>{t.noteLbl}:</strong> {t.noteTxt}</p>
+        </section>
+      )}
 
 
       <BusinessCta service="datos-bi" encargo="panel-tesoreria" />

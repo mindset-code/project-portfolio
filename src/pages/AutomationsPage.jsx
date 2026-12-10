@@ -4,6 +4,7 @@ import PortfolioFooter from '../components/PortfolioFooter'
 import BusinessCta     from '../components/BusinessCta'
 import Icon from '../components/icons'
 import { useLang } from '../contexts/LangContext'
+import { publico } from '../base'
 
 /* ── Translations ── */
 const T = {
@@ -280,7 +281,7 @@ export default function AutomationsPage() {
   const [loading, setLoading]   = useState(true)
 
   useEffect(() => {
-    fetch('/data/automations.json')
+    fetch(publico('/data/automations.json'))
       .then(r => r.json())
       .then(d => { setWorkflows(d.workflows); setLoading(false) })
       .catch(() => setLoading(false))

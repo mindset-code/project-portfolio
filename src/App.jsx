@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { LangProvider }   from './contexts/LangContext'
 import Navbar             from './components/Navbar'
 import HomePage           from './pages/HomePage'
+import { BASE_RUTAS, publico } from './base'
 import './App.css'
 import './theme-brand.css'
 
@@ -36,7 +37,7 @@ function EtlLoader() {
   useEffect(() => {
     Promise.all(
       ETL_FILES.map(f =>
-        fetch(`/data/${f}.json`).then(r => r.json()).then(d => [f, d])
+        fetch(publico(`/data/${f}.json`)).then(r => r.json()).then(d => [f, d])
       )
     )
       .then(results => { setData(Object.fromEntries(results)); setLoading(false) })
@@ -50,7 +51,7 @@ function EtlLoader() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE_RUTAS}>
       <LangProvider>
       <Navbar />
       <Suspense fallback={<div className="loading">Cargando…</div>}>

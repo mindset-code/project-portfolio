@@ -4,6 +4,7 @@ import PortfolioFooter from '../components/PortfolioFooter'
 import BusinessCta     from '../components/BusinessCta'
 import { useLang }     from '../contexts/LangContext'
 import { MARCA, SEM, tinte } from '../tema/graficos'
+import { publico } from '../base'
 
 /*  Escaner de vulnerabilidades.
  *
@@ -88,7 +89,7 @@ export default function ScannerPage() {
   const t = T[lang]
 
   useEffect(() => {
-    fetch('/data/scanner/escaneo.json')
+    fetch(publico('/data/scanner/escaneo.json'))
       .then(r => {
         if (!r.ok) throw new Error(String(r.status))
         return r.json()

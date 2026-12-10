@@ -5,6 +5,7 @@ import { useLang } from '../contexts/LangContext'
 import Icon from '../components/icons'
 import BusinessCta from '../components/BusinessCta'
 import { IDENTIDAD } from '../identidad'
+import { publico } from '../base'
 
 const T = {
   es: {
@@ -130,7 +131,7 @@ export default function PortfolioProjectPage() {
             {project.screenshotPath && capturaRota !== project.screenshotPath ? (
               <div className="portfolio-screenshot">
                 <img
-                  src={project.screenshotPath}
+                  src={publico(project.screenshotPath)}
                   alt={project.title}
                   loading="lazy"
                   decoding="async"

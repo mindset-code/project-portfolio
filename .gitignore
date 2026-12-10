@@ -13,6 +13,7 @@ skills/
 .engram/
 dist-marca/
 dist-personal/
+dist-sitio/
 .firebase/
 firebase.personal.json
 

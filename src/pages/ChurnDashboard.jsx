@@ -8,6 +8,7 @@ import FeatureImportance from '../components/churn/FeatureImportance'
 import { ChurnBySubscription, ChurnByContract } from '../components/churn/ChurnBySegment'
 import { ChurnByTickets, ChurnByCharges } from '../components/churn/ChurnDrivers'
 import { useLang } from '../contexts/LangContext'
+import { publico } from '../base'
 
 const T = {
   es: {
@@ -47,7 +48,7 @@ export default function ChurnDashboard() {
   useEffect(() => {
     Promise.all(
       CHURN_FILES.map(f =>
-        fetch(`/data/churn/${f}.json`).then(r => r.json()).then(d => [f, d])
+        fetch(publico(`/data/churn/${f}.json`)).then(r => r.json()).then(d => [f, d])
       )
     )
       .then(results => { setData(Object.fromEntries(results)); setLoading(false) })

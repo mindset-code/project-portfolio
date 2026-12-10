@@ -3,6 +3,7 @@ import HeroSection     from '../components/HeroSection'
 import PortfolioFooter from '../components/PortfolioFooter'
 import BusinessCta     from '../components/BusinessCta'
 import { useLang }     from '../contexts/LangContext'
+import { publico }     from '../base'
 
 /*  El simulador de precios, embebido.
  *
@@ -16,7 +17,7 @@ import { useLang }     from '../contexts/LangContext'
  *  completa, con nombres de clase genericos (.container, .header, .footer)
  *  que pisarian los del portafolio si compartieran documento.
  *
- *  Los ficheros de public/demos/revenue/ son copia de
+ *  Los ficheros de public/simulador-revenue/ son copia de
  *  github.com/mindset-code/project-revenue-management-web. Si se toca el
  *  original, hay que volver a copiarlos.
  */
@@ -140,7 +141,7 @@ export default function RevenueSimulator() {
       <main>
         <div className="dash-section-actions" style={{ marginBottom: '0.85rem' }}>
           <a
-            href="/demos/revenue/index.html"
+            href={publico('/simulador-revenue/index.html')}
             target="_blank"
             rel="noreferrer"
             className="dash-open-btn"
@@ -156,7 +157,7 @@ export default function RevenueSimulator() {
               visitante ya esta mirandolo. */}
           <iframe
             ref={marco}
-            src="/demos/revenue/index.html"
+            src={publico('/simulador-revenue/index.html')}
             title={t.title}
             className="dash-iframe"
             style={{ height: 1300 }}

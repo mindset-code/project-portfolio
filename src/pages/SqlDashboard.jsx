@@ -8,6 +8,7 @@ import HeroSection     from '../components/HeroSection'
 import PortfolioFooter from '../components/PortfolioFooter'
 import BusinessCta     from '../components/BusinessCta'
 import { useLang }     from '../contexts/LangContext'
+import { publico }     from '../base'
 
 /*  Rentabilidad por SQL.
  *
@@ -119,7 +120,7 @@ export default function SqlDashboard() {
   useEffect(() => {
     Promise.all(
       FICHEROS.map(f =>
-        fetch(`/data/sql/${f}.json`).then(r => {
+        fetch(publico(`/data/sql/${f}.json`)).then(r => {
           if (!r.ok) throw new Error(`${f}: ${r.status}`)
           return r.json()
         }).then(d => [f, d])

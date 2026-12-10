@@ -2,7 +2,7 @@
 
 > **Personal portfolio web app** · React 19 · Vite · Recharts · Firebase
 > **Status:** Live in production
-> The single-page app behind [proyectos-mindset-code.web.app](https://proyectos-mindset-code.web.app) — a bilingual showcase that aggregates 15 projects (Data & BI, AI automation, cybersecurity and web) into interactive, in-browser dashboards.
+> The single-page app behind [mindset-code.com/demos](https://mindset-code.com/demos) — a bilingual showcase that aggregates 15 projects (Data & BI, AI automation, cybersecurity and web) into interactive, in-browser dashboards.
 
 > 🇬🇧 **English version first.** · 🇪🇸 **La versión en español está más abajo** → [ir a Español](#-español).
 
@@ -18,7 +18,7 @@
 
 A recruiter rarely clones a repo — they click a link. This project is that link: a fast, bilingual single-page app that turns a set of standalone data projects into **interactive dashboards anyone can explore in the browser**, with no setup. It is both a portfolio *and* a front-end engineering piece in its own right.
 
-**▶ Live: [proyectos-mindset-code.web.app](https://proyectos-mindset-code.web.app)**
+**▶ Live: [mindset-code.com/demos](https://mindset-code.com/demos)**
 
 ---
 
@@ -52,7 +52,7 @@ A recruiter rarely clones a repo — they click a link. This project is that lin
 flowchart LR
     A["Data projects<br/>(Python / SQL)"] -->|"pre-aggregated JSON"| B["public/data/"]
     B --> C["React components<br/>(Recharts)"]
-    C --> D["Firebase Hosting<br/>proyectos-mindset-code.web.app"]
+    C --> D["mindset-code.com/demos"]
 ```
 
 Each upstream project (churn, executive, hotel, ETL) exports JSON into `public/data/`; the matching React page reads it and renders the charts. The data pipeline lives in [`project-sales-weather-etl`](https://github.com/mindset-code/project-sales-weather-etl).
@@ -104,7 +104,7 @@ project-portfolio/
 
 Released under the **[MIT License](LICENSE)**.
 
-- **Live:** [proyectos-mindset-code.web.app](https://proyectos-mindset-code.web.app)
+- **Live:** [mindset-code.com/demos](https://mindset-code.com/demos)
 - **Web:** [mindset-code.com](https://mindset-code.com)
 - **Email:** contacto@mindset-code.com
 
@@ -116,7 +116,7 @@ Released under the **[MIT License](LICENSE)**.
 
 > **App web de portafolio personal** · React 19 · Vite · Recharts · Firebase
 > **Estado:** En producción
-> La single-page app detrás de [proyectos-mindset-code.web.app](https://proyectos-mindset-code.web.app) — un escaparate bilingüe que reúne 15 proyectos (Data & BI, automatización IA, ciberseguridad y web) con dashboards interactivos en el navegador.
+> La single-page app detrás de [mindset-code.com/demos](https://mindset-code.com/demos) — un escaparate bilingüe que reúne 15 proyectos (Data & BI, automatización IA, ciberseguridad y web) con dashboards interactivos en el navegador.
 
 > 🇪🇸 Traducción al español. La versión en inglés está al inicio → [ir a English](#portafolio-de-proyectos--mindset--code).
 
@@ -126,7 +126,7 @@ Released under the **[MIT License](LICENSE)**.
 
 Un reclutador rara vez clona un repo — hace clic en un enlace. Este proyecto es ese enlace: una single-page app rápida y bilingüe que convierte un conjunto de proyectos de datos independientes en **dashboards interactivos que cualquiera puede explorar en el navegador**, sin instalar nada. Es a la vez un portafolio *y* una pieza de ingeniería front-end por derecho propio.
 
-**▶ En vivo: [proyectos-mindset-code.web.app](https://proyectos-mindset-code.web.app)**
+**▶ En vivo: [mindset-code.com/demos](https://mindset-code.com/demos)**
 
 ---
 
@@ -160,7 +160,7 @@ Un reclutador rara vez clona un repo — hace clic en un enlace. Este proyecto e
 flowchart LR
     A["Proyectos de datos<br/>(Python / SQL)"] -->|"JSON pre-agregado"| B["public/data/"]
     B --> C["Componentes React<br/>(Recharts)"]
-    C --> D["Firebase Hosting<br/>proyectos-mindset-code.web.app"]
+    C --> D["mindset-code.com/demos"]
 ```
 
 Cada proyecto upstream (churn, executive, hotel, ETL) exporta JSON a `public/data/`; la página React correspondiente lo lee y renderiza los gráficos. El pipeline de datos vive en [`project-sales-weather-etl`](https://github.com/mindset-code/project-sales-weather-etl).
@@ -212,7 +212,7 @@ project-portfolio/
 
 Publicado bajo la **[Licencia MIT](LICENSE)**.
 
-- **En vivo:** [proyectos-mindset-code.web.app](https://proyectos-mindset-code.web.app)
+- **En vivo:** [mindset-code.com/demos](https://mindset-code.com/demos)
 - **Web:** [mindset-code.com](https://mindset-code.com)
 - **Email:** contacto@mindset-code.com
 

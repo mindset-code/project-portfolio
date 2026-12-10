@@ -31,6 +31,12 @@ document.addEventListener('DOMContentLoaded', function() {
 // ============================================
 
 function setupEventListeners() {
+    // Los dos botones se enganchan aqui y no con onclick en el HTML: una
+    // politica de contenidos sin 'unsafe-inline' bloquea los manejadores en
+    // linea, y el boton se queda pintado pero sin hacer nada.
+    document.getElementById('btnCalcular').addEventListener('click', calculateRevenue);
+    document.getElementById('btnReiniciar').addEventListener('click', resetForm);
+
     const inputs = document.querySelectorAll('input[type="range"], input[type="number"]');
     
     inputs.forEach(input => {
